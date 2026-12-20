@@ -22,10 +22,10 @@ void loop() {
   delayMicroseconds(50);
   count = 0;
   while (digitalRead(DHTPIN) == LOW && count++ < MaxCount) {}
-  if (count >= MaxCount) return TIMEOUT;
+  if (count >= MaxCount) { Serial.println("DHT11: no response (timeout)"); return; }
   count = 0;
   while (digitalRead(DHTPIN) == HIGH && count++ < MaxCount) {}
-  if (count >= MaxCount) return TIMEOUT;
+  if (count >= MaxCount) { Serial.println("DHT11: no response (timeout)"); return; }
 
   for (int i = 0; i < 80; i += 2) {
     count = 0;

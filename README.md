@@ -121,8 +121,6 @@ The control logic was tested off the device, on a PC:
   - soil-moisture range
   - temperature range
   - user input
-
-  The script in this folder is an earlier version with 6 inputs (64 cases, no user input). The 7-input version that produced the CSV is printed in the report.
 - **`Test Cases/Verification/`**: `Verification.cpp` reads `output.csv`. For each case it draws random values inside each input range, runs the pump logic, and compares the result with the expected outputs. It prints *Passed* or *Failed* per case. It uses `windows.h`, so it builds on Windows.
 
 Result: **128 of 128 test cases passed.**
@@ -138,7 +136,7 @@ Result: **128 of 128 test cases passed.**
 2. It reads 40 bits by comparing how long the line stays high with how long it stays low.
 3. It checks the checksum.
 
-The presentation walks through this step by step. The final firmware uses the `DHTesp` library instead. As committed, this sketch refers to an undefined `TIMEOUT` and returns a value from `loop()`, so it needs a small fix before it compiles.
+The presentation walks through this step by step. The final firmware uses the `DHTesp` library instead.
 
 ## Repository layout
 

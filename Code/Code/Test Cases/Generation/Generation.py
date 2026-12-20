@@ -12,29 +12,37 @@ SoilMoistureSensor = {"0-749", "750-1024"}
 C2 = "0-749" #<750
 TemperatureSensor = {"0-29", "30-50"}
 C3 = "0-29" #<30
-
+userInput = {"0", "1"}
 
 # define the ranges for each variable
-ranges = [WaterLevel, Firebase_ready, signupok, getString, SoilMoistureSensor, TemperatureSensor]
+ranges = [WaterLevel, Firebase_ready, signupok, getString, SoilMoistureSensor,
+          TemperatureSensor, userInput]
 
-# generate all possible combinations
-combinations = list(itertools.product(*ranges))
+# generate all possible test cases
+TestCases = list(itertools.product(*ranges))
 
-# add MasterControlSignal variable to combinations
-combinations = [{ "WaterLevel":combo[0], "Firebase_ready":combo[1], "signupok":combo[2], "getString":combo[3], "SoilMoistureSensor":combo[4], "TemperatureSensor":combo[5], "MasterControlSignal":combo[0] == C1, "Decision1":combo[4] != C2, "Decision2":combo[5] != C3, "ManualControl":combo[1] == "1" and combo[2] == "1" and combo[3] == "1", "SlaveControlSignal":combo[4] != C2 or combo[5] != C3 or (combo[1] == "1" and combo[2] == "1" and combo[3] == "1"), "PumpStatus":(combo[0] == C1) and ((combo[4] != C2 or combo[5] != C3 or (combo[1] == "1" and combo[2] == "1" and combo[3] == "1")) == True)} for combo in combinations]
+# adding output variables to test cases
+TestCases = [{"WaterLevel":testCase[0],
+              "Firebase_ready":testCase[1],
+              "signupok":testCase[2],
+              "getString":testCase[3],
+              "SoilMoistureSensor":testCase[4],
+              "TemperatureSensor":testCase[5],
+              "userInput":testCase[6],
+              "MasterControlSignal":testCase[0] == C1,
+              "Decision1":testCase[4] != C2,
+              "Decision2":testCase[5] != C3,
+              "ManualControl":testCase[1] == "1" and testCase[2] == "1" and testCase[3] == "1" and testCase[6] == "1" and testCase[0] == C1,
+              "SlaveControlSignal":testCase[4] != C2 or testCase[5] != C3 or (testCase[1] == "1" and testCase[2] == "1" and testCase[3] == "1" and testCase[6] == "1" and testCase[0] == C1),
+              "PumpStatus":(testCase[0] == C1) and ((testCase[4] != C2 or testCase[5] != C3 or (testCase[1] == "1" and testCase[2] == "1" and testCase[3] == "1" and testCase[6] == "1")) == True)} for testCase in TestCases]
 
 # convert True/False to 1/0
-for combo in combinations:
-    for key in combo:
-        if type(combo[key]) == bool:
-            combo[key] = int(combo[key])
+for i, testCase in enumerate(TestCases):
+    for key in testCase:
+        if type(testCase[key]) == bool:
+            testCase[key] = int(testCase[key])
+    print(i+1, testCase)
 
-# print the combinations and MasterControlSignal
-for i, combo in enumerate(combinations):
-    print(i+1, combo)
-    
-# create a DataFrame from combinations
-df = pd.DataFrame(combinations)
+df = pd.DataFrame(TestCases)
 
-# save DataFrame to Excel file
-df.to_csv("output.csv", index=False)
+df.to_csv("output.csv", index = False)
